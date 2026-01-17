@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+body {
+  margin: 0;
+  font-family: sans-serif;
+  display: flex;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---- SIDEBAR ---- */
+#sidebar {
+  width: 240px;
+  background: #A5C8FF; /* azul pastel */
+  border-right: 3px solid #FFEB8A; /* amarillo pollo pastel */
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#sidebar li {
+  margin: 12px 0;
+}
+
+#sidebar a {
+  text-decoration: none;
+  color: #353535;
+  font-size: 17px;
+  padding: 10px 20px;
+  display: block;
+}
+
+#sidebar a.active {
+  background: rgba(255,255,255,0.3);
+  font-weight: bold;
+}
+
+/* ---- CONTENIDO ---- */
+main {
+  margin-left: 240px;
+  padding: 20px;
+}
+
+
+/* ---- MÓVIL ---- */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+  }
+
+  #menu-btn {
+    display: block;
+  }
+
+  #sidebar {
+    width: 240px;
+    left: -240px;
+    transition: left 0.3s ease;
+    height: 100vh;
+  }
+
+  #sidebar.open {
+    left: 0;
+  }
+
+  main {
+    margin-left: 0;
+    padding-top: 60px;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+
+
+section {
+  padding: 20px;
+}
+
+
+section h3 {
+  margin-top: 0;
+}
+
+/* === HAMBURGER BASE === */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 32px;
+  gap: 6px;
+  background: #FFEB8A;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Las líneas */
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: #353535;
+  transition: 0.3s ease;
+}
+
+/* === ANIMACIÓN === */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
